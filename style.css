@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0D0D12;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.navbar h2 {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.navbar span,
+h1 span,
+h2 span {
+    color: #D5FF27;
+}
+
+.navbar a {
+    color: #D5FF27;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 70px 10px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.hero p {
+    color: #AAAAAA;
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+.tag {
+    color: #D5FF27 !important;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+/* UPLOAD SECTION */
+
+.upload-box,
+.analysis,
+.employee-section {
+    background: #191920;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.upload-box h2,
+.analysis h2,
+.employee-section h2 {
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.upload-box p {
+    color: #AAAAAA;
+    margin-bottom: 15px;
+}
+
+input {
+    color: white;
+    padding: 12px;
+    max-width: 100%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button {
+    background: #D5FF27;
+    color: #000000;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #B9E500;
+}
+
+/* STATISTICS CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #191920;
+    padding: 25px;
+    border-radius: 12px;
+    border-bottom: 3px solid #D5FF27;
+}
+
+.card p {
+    color: #AAAAAA;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card h2 {
+    color: #D5FF27;
+    margin-top: 15px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* CHART */
+
+.chart-container {
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+/* EMPLOYEE TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #393943;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+th {
+    color: #D5FF27;
+    font-weight: 700;
+}
+
+td {
+    color: #DDDDDD;
+    font-weight: 500;
+}
+
+/* ERROR MESSAGE */
+
+.error {
+    color: #FF5555 !important;
+}
+
+/* DOWNLOAD SECTION */
+
+.download-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #888888;
+    padding: 30px;
+    font-weight: 500;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .upload-box form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Employee Analytics</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <h2>EMPLOYEE <span>ANALYTICS</span></h2>
+        <a href="/">LOGOUT</a>
+    </nav>
+
+    <section class="hero">
+
+        <p class="tag">ANALYTICS DASHBOARD</p>
+
+        <h1>WELCOME TO YOUR</h1>
+        <h1><span>DASHBOARD</span></h1>
+
+        <p>
+            Manage and analyze employee attendance
+            data in one place.
+        </p>
+
+        <br><br>
+
+        <a href="/upload">
+            <button>UPLOAD ATTENDANCE DATA →</button>
+        </a>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>EMPLOYEE MANAGEMENT</p>
+            <h2>01</h2>
+        </div>
+
+        <div class="card">
+            <p>ATTENDANCE TRACKING</p>
+            <h2>02</h2>
+        </div>
+
+        <div class="card">
+            <p>DATA ANALYSIS</p>
+            <h2>03</h2>
+        </div>
+
+        <div class="card">
+            <p>REPORT GENERATION</p>
+            <h2>04</h2>
+        </div>
+
+    </section>
+
+    <footer>
+        EMPLOYEE ANALYTICS | ATTENDANCE MANAGEMENT SYSTEM
+    </footer>
+
+</div>
+
+</body>
+</html>

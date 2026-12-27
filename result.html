@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Result</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <h2>EMPLOYEE <span>ANALYTICS</span></h2>
+        <a href="/dashboard">DASHBOARD</a>
+    </nav>
+
+    <section class="hero">
+        <p class="tag">ATTENDANCE REPORT</p>
+        <h1>ANALYSIS <span>RESULT</span></h1>
+        <p>Your employee attendance report is ready.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>TOTAL EMPLOYEES</p>
+            <h2>{{ total_employees }}</h2>
+        </div>
+
+        <div class="card">
+            <p>PRESENT</p>
+            <h2>{{ total_present }}</h2>
+        </div>
+
+        <div class="card">
+            <p>ABSENT</p>
+            <h2>{{ total_absent }}</h2>
+        </div>
+
+        <div class="card">
+            <p>ATTENDANCE RATE</p>
+            <h2>{{ attendance_percentage }}%</h2>
+        </div>
+
+    </section>
+
+    <section class="analysis">
+        <h2>ATTENDANCE <span>OVERVIEW</span></h2>
+
+        <div class="chart-container">
+            <canvas id="attendanceChart"
+                data-present="{{ total_present }}"
+                data-absent="{{ total_absent }}">
+            </canvas>
+        </div>
+    </section>
+
+    <section class="employee-section">
+        <h2>EMPLOYEE <span>PERFORMANCE</span></h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EMPLOYEE ID</th>
+                        <th>NAME</th>
+                        <th>PRESENT</th>
+                        <th>ABSENT</th>
+                        <th>ATTENDANCE %</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td>{{ emp.Employee_ID }}</td>
+                        <td>{{ emp.Employee_Name }}</td>
+                        <td>{{ emp.Present }}</td>
+                        <td>{{ emp.Absent }}</td>
+                        <td>{{ emp.Percentage }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="download-section">
+        <a href="{{ url_for('download') }}">
+            <button type="button">DOWNLOAD EXCEL REPORT</button>
+        </a>
+    </div>
+
+    <footer>
+        EMPLOYEE ANALYTICS | ATTENDANCE REPORT
+    </footer>
+
+</div>
+
+</body>
+</html>

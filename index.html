@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Attendance Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION -->
+
+        <nav class="navbar">
+            <h2>EMPLOYEE <span>ANALYTICS</span></h2>
+            <a href="/">HOME</a>
+        </nav>
+
+
+        <!-- HOME SECTION -->
+
+        <section class="hero">
+
+            <p class="tag">WELCOME TO OUR DASHBOARD</p>
+
+            <h1>EMPLOYEE <span>ATTENDANCE</span></h1>
+
+            <h1>ANALYSIS SYSTEM</h1>
+
+            <p>Smart Attendance Tracking & Data Analytics</p>
+
+        </section>
+
+
+        <!-- UPLOAD SECTION -->
+
+        <section class="upload-box">
+
+            <h2>UPLOAD ATTENDANCE DATA</h2>
+
+            <p>Upload your employee attendance CSV file</p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input type="file"
+                       name="file"
+                       accept=".csv"
+                       required>
+
+                <button type="submit">
+                    ANALYZE DATA
+                </button>
+
+            </form>
+
+            <p class="error">{{ message }}</p>
+
+        </section>
+
+
+        <!-- ATTENDANCE CARDS -->
+
+        <section class="stats">
+
+            <div class="card">
+                <p>TOTAL EMPLOYEES</p>
+                <h2>{{ total_employees }}</h2>
+            </div>
+
+            <div class="card">
+                <p>PRESENT</p>
+                <h2>{{ total_present }}</h2>
+            </div>
+
+            <div class="card">
+                <p>ABSENT</p>
+                <h2>{{ total_absent }}</h2>
+            </div>
+
+            <div class="card">
+                <p>ATTENDANCE RATE</p>
+                <h2>{{ attendance_percentage }}%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- CHART SECTION -->
+
+        <section class="analysis">
+
+            <h2>ATTENDANCE <span>OVERVIEW</span></h2>
+
+            <p>Overall employee attendance statistics</p>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="attendanceChart"
+                    data-present="{{ total_present }}"
+                    data-absent="{{ total_absent }}">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- EMPLOYEE DETAILS -->
+
+        <section class="employee-section">
+
+            <h2>EMPLOYEE <span>PERFORMANCE</span></h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE ID</th>
+                            <th>NAME</th>
+                            <th>PRESENT</th>
+                            <th>ABSENT</th>
+                            <th>ATTENDANCE %</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for emp in employees %}
+
+                        <tr>
+                            <td>{{ emp.Employee_ID }}</td>
+                            <td>{{ emp.Employee_Name }}</td>
+                            <td>{{ emp.Present }}</td>
+                            <td>{{ emp.Absent }}</td>
+                            <td>{{ emp.Percentage }}%</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No attendance data available
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                EMPLOYEE ANALYTICS |
+                ATTENDANCE MANAGEMENT SYSTEM
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
